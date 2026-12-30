@@ -13,6 +13,17 @@ Compared with Fraunhofer FDK AAC, vo-aacenc is simpler and is lightweight enough
 Despite these limitations, its low complexity and modest resource requirements make it well suited for many microcontroller applications.
 
 
+## Origin
+
+The encoder sources come from [vo-aacenc](https://github.com/mstorsjo/vo-aacenc) release [v0.1.3](https://github.com/mstorsjo/vo-aacenc/tree/v0.1.3), which is maintained as part of the [opencore-amr](https://sourceforge.net/projects/opencore-amr/) project. The code was written by VisualOn, was part of Android and is released under the Apache 2.0 license (see [NOTICE](NOTICE)).
+
+Changes to the v0.1.3 source files:
+
+- `cmnMemory.c` uses PSRAM on ESP32 and RP2040 when available.
+- `adj_thr.c`: backport of upstream commit [0c0d9ca](https://github.com/mstorsjo/vo-aacenc/commit/0c0d9ca) (average energy must not end up below the minimum energy).
+- `basic_op.h`: backport of upstream commit [a277487](https://github.com/mstorsjo/vo-aacenc/commit/a277487) (inline assembly clobbers the condition flags).
+
+
 ## What is included
 
 - Original C encoder implementation sources copied into `src/vo-aacenc`
